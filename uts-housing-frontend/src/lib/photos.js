@@ -1,6 +1,6 @@
 import { translate as t } from '../i18n';
 
-export const MAX_PHOTOS = 6;
+export const MAX_PHOTOS = 10;
 const MAX_BYTES = 5 * 1024 * 1024;
 const ALLOWED = ['image/jpeg', 'image/png', 'image/webp'];
 

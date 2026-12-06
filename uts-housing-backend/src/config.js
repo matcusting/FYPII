@@ -20,7 +20,7 @@ export const config = {
   maxDocumentBytes: 10 * 1024 * 1024,
   smtpUrl: process.env.SMTP_URL || '',
   emailFrom: process.env.EMAIL_FROM || 'no-reply@uts-housing.local',
-  maxPhotosPerListing: 6,
+  maxPhotosPerListing: 10,
   maxPhotoBytes: 5 * 1024 * 1024,
   staleListingDays: Number(process.env.STALE_LISTING_DAYS || 30),
   autoPauseListingDays: Number(process.env.AUTO_PAUSE_LISTING_DAYS || 45),
