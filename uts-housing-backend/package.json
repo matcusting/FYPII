@@ -11,6 +11,7 @@
     "db:seed": "node prisma/seed.js",
     "db:reset": "prisma migrate reset --force",
     "create-admin": "node scripts/create-admin.js",
+    "demo-listings": "node scripts/add-demo-listings.js",
     "test": "vitest run",
     "postinstall": "prisma generate",
     "lint": "node --check src/server.js && node --check src/app.js"
