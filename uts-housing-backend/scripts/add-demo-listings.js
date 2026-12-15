@@ -6,7 +6,8 @@
 //   npm run demo-listings -- landlord@example.com --remove   remove them
 //
 // The landlord account is also marked as verified, because only verified landlords' listings
-// are meant to be public. Photos are drawn illustrations labelled "Illustration (demo)".
+// are meant to be public. Photos are freely licensed sample photos from Wikimedia Commons
+// (see demo-listings/CREDITS.md); each listing credits its photos in its description.
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -18,7 +19,9 @@ const MARK = 'DEMO_LISTING (added by scripts/add-demo-listings.js)';
 const PHOTO_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), 'demo-listings');
 const DAY = 86400000;
 const inDays = (n) => new Date(new Date().setHours(0, 0, 0, 0) + n * DAY);
-const NOTE = 'Demo listing for the FYP presentation: the photos are illustrations and the room is not real.';
+const NOTE = 'Demo listing for the FYP presentation: the photos are sample photos and the room is not real.';
+const CREDITS = JSON.parse(fs.readFileSync(path.join(PHOTO_DIR, 'credits.json'), 'utf8'));
+const credit = (names) => `Photos: ${[...new Set(names)].map((n) => `${CREDITS[n].author} (${CREDITS[n].license})`).join('; ')}, Wikimedia Commons.`;
 
 const LISTINGS = [
   { title: 'Budget Single Room near UTS Gate', roomType: 'Single Room', rent: 280, deposit: 280, distanceKm: 0.6, furnished: true, gender: 'ANY', from: 0,
@@ -60,7 +63,7 @@ const LISTINGS = [
   { title: 'Premium Master Room with Gym Access', roomType: 'Master Room', rent: 900, deposit: 900, distanceKm: 5.5, furnished: true, gender: 'ANY', from: 14,
     area: 'Jalan Ulu Sungai Merah', address: 'Jalan Ulu Sungai Merah, 96000 Sibu, Sarawak',
     text: 'Master room with a private bathroom in a condominium with a gym, covered parking and 24-hour security.',
-    rules: 'No pets.', facilities: ['Air Conditioning', 'Gym Access', 'Private Bathroom', 'Parking Lot', '24h Security', 'High-Speed Wi-Fi'], photos: ['r2', 'e3'] },
+    rules: 'No pets.', facilities: ['Air Conditioning', 'Gym Access', 'Private Bathroom', 'Parking Lot', '24h Security', 'High-Speed Wi-Fi'], photos: ['p10', 'e3'] },
 ];
 
 const [emailArg, flag] = process.argv.slice(2);
@@ -102,7 +105,7 @@ for (const [i, d] of LISTINGS.entries()) {
       ownerId: owner.id,
       campusId: campus.id,
       title: d.title,
-      description: `${d.text}\n\n${NOTE}`,
+      description: `${d.text}\n\n${NOTE} ${credit(d.photos)}`,
       roomType: d.roomType,
       rent: d.rent,
       deposit: d.deposit,
