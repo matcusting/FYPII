@@ -172,6 +172,8 @@ export default {
     'Upload your offer letter and student card to get verified.': ['Muat naik surat tawaran dan kad pelajar anda untuk disahkan.', '请上传录取通知书和学生证以完成认证。'],
     'Go to My Profile': ['Pergi ke Profil Saya', '前往我的资料'],
     'Your landlord verification was not approved.': ['Pengesahan tuan rumah anda tidak diluluskan.', '您的房东认证未通过。'],
+    'Go to Account Settings': ['Pergi ke Tetapan Akaun', '前往账户设置'],
+    'After your e-mail is confirmed, upload your identity card in Account Settings to get verified as a landlord.': ['Selepas e-mel anda disahkan, muat naik kad pengenalan anda di Tetapan Akaun untuk disahkan sebagai tuan rumah.', '验证邮箱后，请在账户设置中上传身份证，以完成房东认证。'],
     'Upload new documents in Account Settings.': ['Muat naik dokumen baharu di Tetapan Akaun.', '请在账户设置中重新上传文件。'],
     'The legal reviewer is checking your identity documents. You can prepare listings meanwhile; they can be submitted once you are verified.': ['Penyemak undang-undang sedang menyemak dokumen pengenalan anda. Anda boleh menyediakan iklan sementara itu; iklan boleh dihantar selepas anda disahkan.', '法律审核员正在审核您的身份文件。您可以先准备房源，认证通过后即可提交。'],
     'Upload your identity card in Account Settings so the legal reviewer can verify you. Listings can only be submitted after that.': ['Muat naik kad pengenalan anda di Tetapan Akaun supaya penyemak undang-undang boleh mengesahkan anda. Iklan hanya boleh dihantar selepas itu.', '请在账户设置中上传身份证，以便法律审核员为您认证。认证后才能提交房源。'],

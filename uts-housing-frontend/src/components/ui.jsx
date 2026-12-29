@@ -70,8 +70,11 @@ export function EmptyState({ icon = '🔍', title, text, action }) {
     );
 }
 
-/** Yellow notice shown while e-mail / student / landlord verification is incomplete. */
-export function VerificationBanner({ className = '' }) {
+/**
+ * Yellow notice shown while e-mail / student / landlord verification is incomplete.
+ * onOpenSettings: opens the landlord's Account Settings tab (the landlord portal has no URL per tab).
+ */
+export function VerificationBanner({ className = '', onOpenSettings }) {
     const { user, verification, refresh } = useAuth();
     useT();
     const [sent, setSent] = useState(false);
@@ -88,6 +91,10 @@ export function VerificationBanner({ className = '' }) {
         }
     };
 
+    const settingsLink = onOpenSettings && (
+        <button onClick={onOpenSettings} className="underline cursor-pointer">{t('Go to Account Settings')}</button>
+    );
+
     let content = null;
     if (!user.emailVerified) {
         content = (
@@ -99,6 +106,11 @@ export function VerificationBanner({ className = '' }) {
                     <button onClick={resend} className="underline cursor-pointer">{t('Resend link')}</button>
                 )}
                 <button onClick={refresh} className="underline cursor-pointer">{t("I've verified")}</button>
+                {user.role === 'LANDLORD' && (
+                    <span className="basis-full">
+                        📄 {t('After your e-mail is confirmed, upload your identity card in Account Settings to get verified as a landlord.')} {settingsLink}
+                    </span>
+                )}
             </>
         );
     } else if (user.role === 'STUDENT' && !user.studentVerified) {
@@ -111,11 +123,11 @@ export function VerificationBanner({ className = '' }) {
         );
     } else if (user.role === 'LANDLORD' && !user.landlordVerified) {
         content = verification?.status === 'REJECTED' ? (
-            <span>⚠️ {t('Your landlord verification was not approved.')}{verification.decisionNote ? ` ${verification.decisionNote}` : ''} {t('Upload new documents in Account Settings.')}</span>
+            <span>⚠️ {t('Your landlord verification was not approved.')}{verification.decisionNote ? ` ${verification.decisionNote}` : ''} {t('Upload new documents in Account Settings.')} {settingsLink}</span>
         ) : verification?.status === 'PENDING' ? (
             <span>⏳ {t('The legal reviewer is checking your identity documents. You can prepare listings meanwhile; they can be submitted once you are verified.')}</span>
         ) : (
-            <span>📄 {t('Upload your identity card in Account Settings so the legal reviewer can verify you. Listings can only be submitted after that.')}</span>
+            <span>📄 {t('Upload your identity card in Account Settings so the legal reviewer can verify you. Listings can only be submitted after that.')} {settingsLink}</span>
         );
     }
     if (!content) return null;

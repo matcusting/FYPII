@@ -55,6 +55,12 @@ const LandlordPortal = () => {
         navigate('/');
     };
 
+    // Open Account Settings and scroll to the landlord verification form
+    const openVerification = () => {
+        setActiveTab('settings');
+        setTimeout(() => document.getElementById('verification')?.scrollIntoView({ block: 'start' }), 150);
+    };
+
     const getTabClass = (tabName) => {
         return activeTab === tabName
             ? "flex items-center gap-3 bg-[#e0e7ff] text-[#1d4ed8] font-bold px-4 py-3 rounded-lg cursor-pointer transition-colors whitespace-nowrap"
@@ -119,7 +125,7 @@ const LandlordPortal = () => {
 
                     {/* 右侧动态渲染对应的独立子组件 */}
                     <div className="flex-1 bg-white overflow-hidden flex flex-col min-h-[600px] md:min-h-0">
-                        {activeTab !== 'messages' && <VerificationBanner className="mx-4 sm:mx-10 mt-6 -mb-4" />}
+                        {activeTab !== 'messages' && <VerificationBanner className="mx-4 sm:mx-10 mt-6 -mb-4" onOpenSettings={openVerification} />}
                         {activeTab === 'dashboard' && (
                             <Dashboard
                                 myProperties={myProperties}
